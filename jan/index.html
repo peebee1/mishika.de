@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mishika Gupta | Chief of Staff application, Animals Around The Globe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #f08434; --orange2: #f4833d; --rose: #dc3e5c; --red: #ff1a1a;
+    --slate: #243746; --ink: #221d19; --teal: #41a4a9; --sand: #f6f6f4; --cream: #fcf0ef;
+    --muted: #7a7068; --line: rgba(36,55,70,.12);
+    --grad: linear-gradient(160deg, var(--rose) 0%, var(--orange) 55%, #f2a03a 100%);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--sand); color: var(--ink); font-family: Inter, sans-serif; line-height: 1.65; font-size: 17px; overflow-x: hidden; }
+  a { color: var(--orange); }
+  .dot { color: var(--red); }
+
+
+  /* ---------- INTRO: footprint stampede wipe ---------- */
+  #intro { position: fixed; inset: 0; z-index: 9999; overflow: hidden; pointer-events: none; }
+  #intro .cover { position: absolute; inset: 0; background: var(--grad); pointer-events: auto;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0 42%, #000 48% 100%); mask-image: linear-gradient(90deg, transparent 0 42%, #000 48% 100%);
+    -webkit-mask-size: 250% 100%; mask-size: 250% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  #intro .cover { animation: wipe var(--d) linear var(--t0) forwards; }
+  @keyframes wipe { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0% 0; mask-position: 0% 0; } }
+  #intro .hello { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; color: #fff; padding: 0 24px; }
+  #intro .hello h1 { font-family: "Playfair Display", serif; font-size: clamp(46px, 8vw, 96px); line-height: 1.02; opacity: 0; transform: translateY(24px); animation: hi 1s .2s cubic-bezier(.2,.7,.2,1) forwards; }
+  #intro .hello p { font-size: clamp(18px, 2.6vw, 26px); margin-top: 12px; opacity: 0; animation: hi .9s .7s ease forwards; }
+  @keyframes hi { to { opacity: 1; transform: none; } }
+  #intro .prints { position: absolute; inset: 0; }
+  #intro .fp { position: absolute; fill: var(--slate); opacity: 0; animation: stamp .9s ease-out forwards; }
+  @keyframes stamp { 0% { opacity: 0; transform: var(--r) scale(1.5); } 12% { opacity: var(--o); transform: var(--r) scale(1); }
+                     55% { opacity: var(--o); transform: var(--r) scale(1); } 100% { opacity: 0; transform: var(--r) scale(1); } }
+  #intro .puff { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(222,184,140,.75) 0%, rgba(232,200,160,.45) 45%, rgba(240,215,180,0) 70%);
+    filter: blur(6px); opacity: 0; animation: puff 1.6s ease-out forwards; }
+  @keyframes puff { 0% { opacity: 0; transform: scale(.4) translateX(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: scale(1.5) translateX(-40px) translateY(-14px); } }
+  #intro .skip { position: absolute; right: 22px; bottom: 20px; z-index: 5; pointer-events: auto; background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; padding: 8px 16px; font: 600 13px Inter, sans-serif; cursor: pointer; }
+  body.intro-on { overflow: hidden; }
+
+  /* ---------- TOP BAR ---------- */
+  .bar { background: var(--slate); color: #fff; }
+  .bar-in { max-width: 1080px; margin: 0 auto; padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .bar img { height: 26px; display: block; }
+  .bar span { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.75); }
+
+  /* ---------- HERO ---------- */
+  .hero { position: relative; overflow: hidden; background: radial-gradient(900px 500px at 100% 0%, rgba(240,132,52,.18), transparent 60%), var(--sand); }
+  .hero-in { max-width: 1080px; margin: 0 auto; padding: 80px 28px 150px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; align-items: center; }
+  .kicker { display: inline-block; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; color: var(--slate); font-weight: 500; }
+  .kicker b { color: var(--orange); }
+  .hero h1 { font-family: "Playfair Display", serif; font-size: clamp(38px, 5.2vw, 62px); line-height: 1.05; color: var(--slate); margin: 22px 0 22px; }
+  .hero h1 em { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { font-size: 19.5px; color: #3b3430; max-width: 580px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 15px; transition: transform .2s, box-shadow .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--grad); color: #fff; box-shadow: 0 12px 28px rgba(240,132,52,.35); }
+  .btn.ghost { border: 1px solid var(--line); color: var(--slate); background: #fff; }
+  .badge { position: relative; justify-self: center; width: min(470px, 115%); aspect-ratio: 1; margin-right: -40px; }
+  .globe { width: 100%; height: 100%; animation: spin 80s linear infinite; filter: drop-shadow(0 20px 40px rgba(240,132,52,.18)); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .badge .plus { position: absolute; right: -6px; bottom: 12%; background: #fff; border-radius: 18px; padding: 12px 16px; box-shadow: 0 14px 30px rgba(36,55,70,.15); font-size: 14px; color: var(--slate); font-weight: 600; }
+  .badge .plus small { display: block; font-weight: 500; color: var(--muted); }
+  .trail { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+  .hero-in { position: relative; z-index: 1; }
+  .paw { position: absolute; width: 24px; height: 24px; opacity: 0; fill: var(--orange); animation: step 9s infinite; }
+  @keyframes step { 0%{opacity:0} 8%{opacity:.45} 40%{opacity:.45} 55%{opacity:0} 100%{opacity:0} }
+  @keyframes float { 50% { transform: translateY(-10px); } }
+
+  /* ---------- STATS ---------- */
+  .stats { max-width: 1080px; margin: -56px auto 0; padding: 0 28px; position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; box-shadow: 0 10px 24px rgba(36,55,70,.06); }
+  .stat b { display: block; font-family: "Playfair Display", serif; font-size: 26px; color: var(--orange); line-height: 1.15; }
+  .stat span { font-size: 14px; color: var(--muted); }
+
+  /* ---------- SECTIONS ---------- */
+  section { max-width: 1080px; margin: 0 auto; padding: 110px 28px 0; }
+  .label { display: flex; align-items: center; gap: 14px; color: var(--teal); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+  .label::after { content: ""; flex: 0 0 56px; height: 2px; background: var(--teal); border-radius: 2px; }
+  h2 { font-family: "Playfair Display", serif; font-size: clamp(30px, 4vw, 44px); color: var(--slate); line-height: 1.15; margin: 14px 0 26px; max-width: 780px; }
+
+  .why-sec { position: relative; }
+  .why-sec::before { content: ""; position: absolute; right: 20px; top: 330px; width: 360px; height: 360px; background: url(aatg-logo-round.png) center/contain no-repeat; opacity: .12; pointer-events: none; }
+  .why-sec > * { position: relative; }
+  .why { display: grid; grid-template-columns: 1.35fr 1fr; gap: 44px; align-items: start; }
+  .why p { margin-bottom: 16px; }
+  .quote { background: #fff; border-radius: 20px; padding: 30px; border-top: 5px solid var(--orange); font-family: "Playfair Display", serif; font-style: italic; font-size: 23px; color: var(--slate); box-shadow: 0 14px 30px rgba(36,55,70,.08); }
+
+  /* ---------- STRENGTHS (highlighted band) ---------- */
+  .band { margin-top: 110px; background: var(--grad); color: #fff; position: relative; overflow: hidden; }
+  .band::before { content: ""; position: absolute; width: 520px; height: 520px; right: -140px; top: -160px; border-radius: 50%; background: rgba(255,255,255,.08); }
+  .band-in { max-width: 1080px; margin: 0 auto; padding: 90px 28px 96px; position: relative; }
+  .band .label { color: #fff; } .band .label::after { background: #fff; }
+  .band h2 { color: #fff; }
+  .band .sub { font-size: 19px; max-width: 700px; margin-bottom: 34px; color: rgba(255,255,255,.92); }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .card { position: relative; background: #fff; color: var(--ink); border-radius: 20px; padding: 28px; overflow: hidden; transition: transform .25s, box-shadow .25s; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,.15); }
+  .card .n { position: absolute; right: 18px; top: 0; font-family: "Playfair Display", serif; font-size: 84px; color: rgba(240,132,52,.12); }
+  .card h3 { color: var(--slate); font-size: 20px; margin-bottom: 10px; }
+  .card p { font-size: 16px; }
+  .card .tag { display: inline-block; margin-top: 16px; font-size: 15px; font-weight: 700; letter-spacing: .01em; color: var(--teal); background: rgba(65,164,169,.1); padding: 8px 16px; border-radius: 999px; }
+
+  /* ---------- 90-DAY EXPEDITION ---------- */
+  .route { position: relative; margin-top: 10px; }
+  .route svg.path { position: absolute; left: 0; top: 55px; width: 100%; height: 10px; overflow: visible; }
+  .route .trailpath { stroke: var(--orange); stroke-width: 3; fill: none; stroke-dasharray: 2 12; stroke-linecap: round; animation: march 1.6s linear infinite; }
+  @keyframes march { to { stroke-dashoffset: -28; } }
+  .stops { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+  .stop { display: flex; flex-direction: column; }
+  .stop ul { flex: 1; }
+  .stop { text-align: center; }
+  .pin { width: 120px; height: 120px; margin: 0 auto 18px; border-radius: 50%; background: #fff; border: 3px solid var(--orange); display: grid; place-items: center; box-shadow: 0 14px 30px rgba(240,132,52,.2); position: relative; }
+  .pin .emo { font-size: 56px; line-height: 1; }
+  .pin .day { position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); background: var(--slate); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .06em; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .stop h3 { font-family: "Playfair Display", serif; font-size: 24px; color: var(--slate); margin-top: 8px; }
+  .stop .animal { font-size: 13px; color: var(--teal); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+  .stop ul { list-style: none; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-top: 14px; }
+  .stop li { font-size: 15px; padding-left: 20px; position: relative; margin-bottom: 8px; }
+  .stop li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+  .stop li:last-child { margin-bottom: 0; }
+  .finish { margin-top: 26px; display: flex; align-items: center; gap: 18px; background: var(--slate); color: #fff; border-radius: 18px; padding: 22px 28px; }
+  .finish .flag { flex: 0 0 auto; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font-size: 28px; background: var(--grad); }
+  .finish .k { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold, #f2a03a); font-weight: 700; }
+  .finish .t2 { font-family: "Playfair Display", serif; font-size: 23px; line-height: 1.3; }
+
+  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .how div { background: #fff; border-radius: 18px; padding: 24px; border-left: 4px solid var(--teal); }
+  .how h3 { color: var(--slate); font-size: 18px; margin-bottom: 8px; }
+  .how p { font-size: 15.5px; }
+
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--orange), transparent); }
+  .t { position: relative; margin-bottom: 24px; }
+  .t::before { content: ""; position: absolute; left: -29px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--sand); border: 3px solid var(--orange); }
+  .t b { color: var(--slate); } .t span { color: var(--muted); font-size: 15px; display: block; }
+
+  .closing { margin: 110px auto 0; max-width: 1080px; padding: 0 28px 70px; }
+  .box { border-radius: 24px; padding: 52px 40px; text-align: center; background: var(--slate); color: #fff; position: relative; overflow: hidden; }
+  .box img { width: 70px; border-radius: 50%; margin-bottom: 14px; }
+  .box h2 { color: #fff; margin: 0 auto 10px; }
+  .box p { color: rgba(255,255,255,.8); }
+  .box .cta { justify-content: center; }
+  .box .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.3); }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding-bottom: 40px; }
+
+
+  /* ---------- section transitions ---------- */
+  .label::after { transform-origin: left; transform: scaleX(0); transition: transform .9s .2s ease; }
+  .on .label::after, .label.on::after { transform: scaleX(1); }
+  .anim { opacity: 0; transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .anim.up { transform: translateY(36px); }
+  .anim.left { transform: translateX(-48px); }
+  .anim.right { transform: translateX(48px); }
+  .anim.pop { transform: scale(.85); }
+  .anim.in { opacity: 1; transform: none; }
+  .on .pin { animation: pinpop .6s cubic-bezier(.3,1.6,.5,1) both; }
+  .on .stop:nth-child(2) .pin { animation-delay: .35s; } .on .stop:nth-child(3) .pin { animation-delay: .7s; }
+  @keyframes pinpop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .anim, .reveal { opacity: 1 !important; transform: none !important; transition: none !important; } .on .pin { animation: none; } }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.on { opacity: 1; transform: none; }
+
+  @media (max-width: 860px) {
+    .why-sec::before { width: 280px; height: 280px; right: -60px; }
+    .hero-in { grid-template-columns: 1fr; padding-top: 50px; }
+    .badge { width: 300px; margin-right: 0; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .why, .cards, .how, .stops { grid-template-columns: 1fr; }
+    .route svg.path { display: none; }
+    .bar span { display: none; }
+  }
+</style>
+</head>
+<body class="intro-on">
+<div id="intro" aria-hidden="true">
+  <div class="cover"><div class="hello"><h1>Hi Jan!</h1><p>Welcome to my application</p></div></div>
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <g id="s-paw"><ellipse cx="32" cy="44" rx="13" ry="11"/><ellipse cx="15" cy="28" rx="5.5" ry="7"/><ellipse cx="26" cy="18" rx="5.5" ry="7.5"/><ellipse cx="38" cy="18" rx="5.5" ry="7.5"/><ellipse cx="49" cy="28" rx="5.5" ry="7"/></g>
+    <g id="s-elephant"><ellipse cx="32" cy="36" rx="21" ry="23" fill-opacity=".85"/><ellipse cx="17" cy="16" rx="5" ry="4"/><ellipse cx="27" cy="11" rx="5" ry="4"/><ellipse cx="38" cy="11" rx="5" ry="4"/><ellipse cx="48" cy="16" rx="5" ry="4"/></g>
+    <g id="s-bird"><path d="M31 60V30L14 8l3-2 15 19 15-19 3 2-17 22v30z"/></g>
+  </defs></svg>
+  <div class="prints" id="prints"></div>
+  <button class="skip" id="skip" type="button">Skip</button>
+</div>
+<div class="bar"><div class="bar-in">
+  <img src="aatg-logo-white.png" alt="Animals Around The Globe">
+  <span>Chief of Staff application</span>
+</div></div>
+
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <div class="kicker">Hi Jan, I'm <b>Mishika</b>, and I'd like to be your Chief of Staff</div>
+      <h1>Two of you built it.<br>Let me be <em>the third.</em></h1>
+      <p>I'm Mishika, a strategy consultant in Berlin. I turn messy problems into clear priorities, run the rhythm that keeps a team moving, and stay until things are done, so the two of you can spend your time where it matters most.</p>
+      <div class="cta">
+        <a class="btn primary" href="#strengths">What I bring</a>
+        <a class="btn ghost" href="#plan">My first 90 days</a>
+        <a class="btn ghost" href="Mishika_Gupta_CV.pdf">CV (PDF)</a>
+      </div>
+    </div>
+    <div class="badge">
+      <svg class="globe" viewBox="0 0 200 200" fill="none" stroke-width="1">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dc3e5c"/><stop offset="1" stop-color="#f08434"/></linearGradient></defs>
+        <g stroke="url(#g)">
+          <circle cx="100" cy="100" r="96"/>
+          <ellipse cx="100" cy="100" rx="40" ry="96"/><ellipse cx="100" cy="100" rx="72" ry="96"/>
+          <line x1="4" y1="100" x2="196" y2="100"/>
+          <ellipse cx="100" cy="100" rx="96" ry="34"/><ellipse cx="100" cy="100" rx="96" ry="66"/>
+        </g>
+      </svg>
+      <div class="plus">+ 1 Chief of Staff<small>Ready to start now</small></div>
+    </div>
+  </div>
+  <div class="trail" id="trail"></div>
+</header>
+
+<div class="stats reveal">
+  <div class="stat"><b>~5 years</b><span>Strategy consulting, investing and research</span></div>
+  <div class="stat"><b>3 days &rarr; 10 hours</b><span>Planning cycle after a process I helped automate</span></div>
+  <div class="stat"><b>+25%</b><span>Dealer and distributor network from a go-to-market plan</span></div>
+  <div class="stat"><b>Team of 7</b><span>Cross-functional team I led on that project</span></div>
+</div>
+
+<section class="reveal why-sec">
+  <div class="label">01 &middot; Why Animals Around The Globe</div>
+  <div class="why">
+    <div>
+      <h2>A profitable company, two founders, and a mission people actually share.</h2>
+      <p>Most companies I've worked with were trying to get attention for something. You've already done the hard part: people choose to spend time with your content because they care about animals, and you turned that into a seven-figure profit without outside money. That kind of trust is rare, and it's worth protecting as you grow.</p>
+      <p>What draws me is the set-up. Bootstrapped and profitable means every decision is real money and real trade-offs, not a slide for investors. A team of two means the right third person changes how the whole company runs. I'd much rather build structure from the ground up with founders who move fast than maintain someone else's process in a large organisation.</p>
+      <p>And I like the idea of my work ending up somewhere good: more people noticing animals, and caring a bit more about protecting them.</p>
+    </div>
+    <div class="quote">&ldquo;You keep the vision and the content. I'll make sure everything around it runs, gets measured and gets done.&rdquo;</div>
+  </div>
+</section>
+
+<div class="band reveal" id="strengths"><div class="band-in">
+  <div class="label">02 &middot; My strengths</div>
+  <h2>What I'd take off your plate.</h2>
+  <p class="sub">Four things I'm good at, each with a real example from my work.</p>
+  <div class="cards">
+    <div class="card"><div class="n">1</div>
+      <h3>Turning open questions into decisions</h3>
+      <p>At EY-Parthenon I built the business cases senior leaders decided on. For a cement manufacturer's steering committee, the sales data was split by area with no dealer ID, so I built the case only on data we could trust and turned it into a clear list of key accounts to focus on.</p>
+      <span class="tag">Decision papers &middot; Prioritisation</span></div>
+    <div class="card"><div class="n">2</div>
+      <h3>Making things happen across teams</h3>
+      <p>On an energy company project I led a cross-functional team of 7 and coordinated developers with Finance, Operations and Supply Chain. We replaced a manual monthly planning process and cut the planning cycle from 3 working days to about 10 hours.</p>
+      <span class="tag">Project management &middot; Follow-through</span></div>
+    <div class="card"><div class="n">3</div>
+      <h3>KPIs the founders can trust</h3>
+      <p>I checked that project's dashboard KPIs every day and traced any number that looked wrong back to the source data in SQL. Reporting only helps if the people deciding believe it.</p>
+      <span class="tag">KPIs &middot; Reporting</span></div>
+    <div class="card"><div class="n">4</div>
+      <h3>Growth work, not just admin</h3>
+      <p>I worked on a go-to-market strategy that grew a client's dealer and distributor network by 25%, and built market entry business cases with scenario and sensitivity analysis.</p>
+      <span class="tag">Strategy &middot; Growth</span></div>
+  </div>
+</div></div>
+
+<section class="reveal" id="plan">
+  <div class="label">03 &middot; My first 90 days</div>
+  <h2>A 90-day expedition, if you'll have me.</h2>
+  <div class="route">
+    <svg class="path" viewBox="0 0 1000 10" preserveAspectRatio="none"><path class="trailpath" d="M170,5 L830,5"/></svg>
+    <div class="stops">
+      <div class="stop">
+        <div class="pin"><span class="emo">🦉</span>
+          <span class="day">Days 1&ndash;30</span>
+        </div>
+        <div class="animal">The owl</div>
+        <h3>Watch and listen</h3>
+        <ul><li>Shadow both of you and the team leads</li><li>Map where your time goes each week</li><li>List every recurring process, meeting and report</li><li>Agree the 3 priorities that matter most this year</li></ul>
+      </div>
+      <div class="stop">
+        <div class="pin"><span class="emo">🦫</span>
+          <span class="day">Days 31&ndash;60</span>
+        </div>
+        <div class="animal">The beaver</div>
+        <h3>Build the structure</h3>
+        <ul><li>One weekly leadership meeting with a clear agenda and owners</li><li>A simple KPI view: reach, revenue, costs</li><li>Take the first two operational topics fully off your desk</li></ul>
+      </div>
+      <div class="stop">
+        <div class="pin"><span class="emo">🐘</span>
+          <span class="day">Days 61&ndash;90</span>
+        </div>
+        <div class="animal">The elephant</div>
+        <h3>Carry the weight</h3>
+        <ul><li>Own one special project end to end</li><li>Automate the most repetitive internal work</li><li>Review with you: what to keep, cut or change</li></ul>
+      </div>
+    </div>
+    <div class="finish"><div class="flag">&#127937;</div><div><div class="k">Destination &middot; Day 90</div><div class="t2">You spend less time running the company, and more time growing it.</div></div></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="label">04 &middot; How I work</div>
+  <h2>Remote, structured and comfortable with AI.</h2>
+  <div class="how">
+    <div><h3>Digital by default</h3><p>I run my own job search like a small operation: Claude Code agents read my emails, score roles, draft documents and update a Google Sheets tracker. I check everything before it goes out.</p></div>
+    <div><h3>Meetings with an outcome</h3><p>Agenda before, decisions during, follow-up after. Every to-do has an owner and a date, and I chase it until it's closed.</p></div>
+    <div><h3>Simple over clever</h3><p>The best process is the one your team actually uses. I build light structures that save the founders time, not ones that create more work.</p></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="label">05 &middot; A bit about me</div>
+  <div class="timeline">
+    <div class="t"><b>Berlin</b><span>Since January 2025 &middot; German B2, building automations with AI tools</span></div>
+    <div class="t"><b>EY-Parthenon, Strategy Consultant</b><span>Business cases, go-to-market, process automation for an energy company</span></div>
+    <div class="t"><b>State Bank of India Mutual Fund</b><span>Evaluated $150M of investment opportunities</span></div>
+    <div class="t"><b>Research Analyst</b><span>Market and company research</span></div>
+    <div class="t"><b>MBA in Financial Management</b><span>English fluent &middot; German B2</span></div>
+  </div>
+</section>
+
+<div class="closing reveal">
+  <div class="box">
+    <img src="aatg-logo-round.png" alt="">
+    <h2>Fancy a 20-minute call, Jan?</h2>
+    <p>I'd love to hear what your third person should take on first.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:mishika.gupta97@gmail.com?subject=Chief%20of%20Staff%20-%20let%27s%20talk">Email me</a>
+      <a class="btn ghost" href="https://linkedin.com/in/mishika-g">LinkedIn</a>
+      <a class="btn ghost" href="Mishika_Gupta_CV.pdf">CV (PDF)</a>
+    </div>
+  </div>
+</div>
+<footer>Made for Animals Around The Globe by Mishika Gupta &middot; <a href="https://mishika.de">mishika.de</a></footer>
+
+<script>
+  const trail = document.getElementById('trail');
+  const paw = '<svg viewBox="0 0 64 64"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="38" cy="16" rx="6" ry="8"/><ellipse cx="50" cy="26" rx="6" ry="8"/></svg>';
+  for (let i = 0; i < 9; i++) {
+    const d = document.createElement('div'); d.innerHTML = paw; const sv = d.firstChild; sv.classList.add('paw');
+    sv.style.left = (6 + i * 7.2) + '%'; sv.style.top = (94 - i * 3.2 + (i % 2 ? 2.5 : -2.5)) + '%';
+    sv.style.transform = 'rotate(' + (78 - i * 2) + 'deg)'; sv.style.animationDelay = (i * 0.45) + 's';
+    trail.appendChild(sv);
+  }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); }), { threshold: .1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // staggered entrance for items inside each section
+  const groups = [
+    ['.stats .stat','up'], ['.why > div:first-child','left'], ['.why .quote','right'],
+    ['.cards .card','up'], ['.stops .stop','up'], ['.finish','pop'],
+    ['.how > div','up'], ['.timeline .t','left'], ['.box','pop']
+  ];
+  groups.forEach(([sel, dir]) => document.querySelectorAll(sel).forEach((el, i) => {
+    el.classList.add('anim', dir); el.style.transitionDelay = (0.12 * i + 0.15) + 's';
+  }));
+  // robust in-view check (works even where IntersectionObserver is flaky)
+  const showInView = () => {
+    const h = window.innerHeight;
+    document.querySelectorAll('.reveal:not(.on), .anim:not(.in)').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < h * 0.88 && r.bottom > 0) el.classList.add(el.classList.contains('anim') ? 'in' : 'on');
+    });
+  };
+  ['scroll','resize','load'].forEach(ev => window.addEventListener(ev, showInView, { passive: true }));
+  showInView();
+  // count-up for the stat numbers
+  document.querySelectorAll('.stat b').forEach(b => {
+    const m = b.textContent.match(/^(\D*)(\d+)(.*)$/); if (!m) return;
+    const [, pre, num, post] = m; const end = +num; let done = false;
+    new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting && !done) { done = true; o.disconnect();
+      const t0 = performance.now(); const tick = t => { const k = Math.min(1, (t - t0) / 1200);
+        b.textContent = pre + Math.round(end * (1 - Math.pow(1 - k, 3))) + post; if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick); } }), { threshold: .5 }).observe(b);
+  });
+
+  // ---------- intro: greeting, then a stampede of footprints sweeps left to right and uncovers the page ----------
+  (function () {
+    const intro = document.getElementById('intro'); if (!intro) return;
+    const finish = () => { intro.remove(); document.body.classList.remove('intro-on'); showInView(); };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
+    const box = document.getElementById('prints');
+    const W = window.innerWidth, H = window.innerHeight;
+    const t0 = 1600, D = 2600;                      // greeting time, sweep duration (ms)
+    intro.style.setProperty('--d', D + 'ms'); intro.style.setProperty('--t0', t0 + 'ms');
+        const appearAt = x => t0 + ((x / W) + .15) / 1.5 * D;   // footprint front runs ~a quarter screen ahead of the reveal edge
+    const kinds = ['paw','paw','paw','paw','elephant','elephant','bird','bird'];
+    const colours = { paw: '#1d7e83', elephant: '#6b4226', bird: '#9c1f4a' };   // teal, earth brown, berry
+    const sizeOf = k => (k === 'elephant' ? 54 : k === 'bird' ? 40 : 38) * (.85 + Math.random() * .35) * Math.min(1.2, Math.max(.8, W / 1300));
+    const frag = document.createDocumentFragment();
+    const gap = 15;                                  // vertical spacing between trails: a packed mob
+    for (let y0 = -20; y0 < H + 20; y0 += gap * (.7 + Math.random() * .6)) {
+      const kind = kinds[Math.floor(Math.random() * kinds.length)];
+      const size = sizeOf(kind), stride = size * (.6 + Math.random() * .25);
+      const slope = (Math.random() - .5) * .16, ang = Math.atan(slope) * 180 / Math.PI + 90;
+      const lag = Math.random() * 260 - 130;         // ragged front
+      for (let k = 0, x = -size * Math.random(); x < W + size; k++, x += stride) {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        el.setAttribute('viewBox', '0 0 64 64'); el.classList.add('fp');
+        el.innerHTML = `<use href="#s-${kind}"/>`;
+        const y = y0 + x * slope + (k % 2 ? 1 : -1) * size * .3;
+        el.style.cssText = `left:${x}px; top:${y - size / 2}px; width:${size}px; height:${size}px; --r:rotate(${(ang + (Math.random() - .5) * 16).toFixed(1)}deg); --o:${(.7 + Math.random() * .3).toFixed(2)}; fill:${colours[kind]}; animation-delay:${Math.round(appearAt(x) + lag)}ms`;
+        frag.appendChild(el);
+      }
+    }
+    // dust kicked up behind the stampede: drifts back and settles over the revealed page
+    const puffs = Math.round(W * H / 9000);
+    for (let i = 0; i < puffs; i++) {
+      const x = Math.random() * (W + 200) - 100, y = Math.random() * (H + 100) - 50, r = 90 + Math.random() * 140;
+      const d = document.createElement('div'); d.className = 'puff';
+      d.style.cssText = `left:${x - r / 2}px; top:${y - r / 2}px; width:${r}px; height:${r}px; animation-delay:${Math.round(appearAt(x) + 180 + Math.random() * 200)}ms`;
+      frag.appendChild(d);
+    }
+    box.appendChild(frag);
+    let ended = false;
+    const end = () => { if (ended) return; ended = true; intro.style.transition = 'opacity .4s'; intro.style.opacity = 0; setTimeout(finish, 420); };
+    document.getElementById('skip').addEventListener('click', end);
+    setTimeout(finish, t0 + D + 700);
+  })();
+</script>
+</body>
+</html>
